@@ -173,8 +173,12 @@ los revise.
   llaves públicas fijas (`tools/gen_pad_vectors.py`).
 - `tests/test_seedcraft.py`: todos los vectores, una cosa mal leída
   reparada, cualquiera de los dos extremos, relleno aleatorio y el ataque al
-  diccionario; dale un binario `qrdecode` de quirc para comprobar además que
-  el código QR dibujado de vuelta es el CompactSeedQR de la semilla.
+  diccionario; dale la ruta del
+  [`qrdecode`](https://github.com/ndssigner/nds-signer/blob/main/tests/host/qrdecode.c)
+  de NDS-Signer (un programa pequeño sobre quirc, que se compila en ese
+  repositorio con `mkdir -p build && make -C tests/host qrdecode`) para
+  comprobar además que el código QR dibujado de vuelta es el CompactSeedQR
+  de la semilla.
 - `tests/test_pad.py`: el modo con llave frente a sus vectores, y las pruebas de
   `RISK-AUDIT.es.md` §6 (el ataque no encuentra nada, errores reparados,
   uniformidad, caracteres de control, todas las máscaras).

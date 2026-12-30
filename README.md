@@ -159,9 +159,11 @@ review.
   the same seeds in pad mode, with fixed public pads
   (`tools/gen_pad_vectors.py`).
 - `tests/test_seedcraft.py`: every vector, a misread thing repaired, either
-  end, random padding, and the dictionary attack; give it a quirc
-  `qrdecode` binary to also check that the QR code drawn back is the seed's
-  CompactSeedQR.
+  end, random padding, and the dictionary attack; give it the path of
+  NDS-Signer's [`qrdecode`](https://github.com/ndssigner/nds-signer/blob/main/tests/host/qrdecode.c)
+  (a small program on quirc, built in that repository with
+  `mkdir -p build && make -C tests/host qrdecode`) to also check that the QR
+  code drawn back is the seed's CompactSeedQR.
 - `tests/test_pad.py`: pad mode against its vectors, and the evidence of
   `RISK-AUDIT.md` §6 (the attack finds nothing, errors repaired, uniformity,
   check characters, every mask).
